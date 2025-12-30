@@ -1,0 +1,138 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Something Special ✨</title>
+
+<!-- Handwriting Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#ffffff;
+  overflow:hidden;
+  width:100vw;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Pacifico', cursive;
+}
+
+/* Landscape feel (16:9) */
+.container{
+  position:relative;
+  width:100%;
+  max-width:100vw;
+  height:56.25vw; /* 16:9 */
+  max-height:100vh;
+  background:#fff;
+  overflow:hidden;
+}
+
+/* Text */
+.message{
+  position:absolute;
+  bottom:12%;
+  width:100%;
+  text-align:center;
+  font-size:42px;
+  color:#333;
+  z-index:5;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 6px #ffb6c1;}
+  to{ text-shadow:0 0 18px #ff69b4;}
+}
+
+/* Balloons */
+.balloon{
+  position:absolute;
+  bottom:-120px;
+  width:42px;
+  height:58px;
+  border-radius:50%;
+  animation: fly linear infinite;
+}
+
+.balloon::after{
+  content:'';
+  position:absolute;
+  width:2px;
+  height:40px;
+  background:#999;
+  left:50%;
+  top:58px;
+}
+
+@keyframes fly{
+  from{ transform:translateY(0); opacity:1;}
+  to{ transform:translateY(-120vh); opacity:0;}
+}
+
+/* Firework */
+.firework{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  box-shadow:
+    0 -80px #ff0,
+    80px 0 #ff4d4d,
+    0 80px #00eaff,
+    -80px 0 #ff00ff;
+  animation: explode 1.4s ease-out infinite;
+}
+
+@keyframes explode{
+  from{ transform:scale(0); opacity:1;}
+  to{ transform:scale(1); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="scene">
+
+  <div class="message">
+    Something I have for you, hope 🤭🤭
+  </div>
+
+</div>
+
+<script>
+const scene = document.getElementById("scene");
+
+/* Balloons */
+for(let i=0;i<30;i++){
+  let b=document.createElement("div");
+  b.className="balloon";
+  b.style.left=Math.random()*100+"%";
+  b.style.background=`hsl(${Math.random()*360},70%,60%)`;
+  b.style.animationDuration=(6+Math.random()*6)+"s";
+  scene.appendChild(b);
+}
+
+/* Fireworks */
+setInterval(()=>{
+  let f=document.createElement("div");
+  f.className="firework";
+  f.style.left=Math.random()*100+"%";
+  f.style.top=Math.random()*50+"%";
+  scene.appendChild(f);
+  setTimeout(()=>f.remove(),1400);
+},650);
+</script>
+
+</body>
+</html>
